@@ -31,7 +31,13 @@ docker compose exec nginx nginx -s reload
 2. Enter `wss://relay.example.org/mqtt`. You can keep a public relay on the next line as a second path.
 3. Choose **Test**, then **Save Relays**.
 
+<img src="../docs/img/relay-room.png" width="640" alt="The Relays form with wss://relay.example.org/mqtt on the first line and a public relay on the second">
+
 Do this before you add assistants or share the view-only code, because the codes contain the relay addresses.
+
+If **Test** says "no answer", check that `https://relay.example.org/healthz` prints "ok" on the same device, that the address ends in `/mqtt`, and that `ALLOWED_ORIGIN` is the address of the page you use. For a relay in your own network, see also the [local relay guide](../docs/local-relay-guide.md#if-something-goes-wrong).
+
+<img src="../docs/img/relay-no-answer.png" width="640" alt="The Relays form with the result: relay.example.org, no answer">
 
 ## Settings in `.env`
 

@@ -29,6 +29,8 @@ const REASONS = {
 
 function show(...nodes) { screen.replaceChildren(...nodes); }
 const card = (title, ...content) => el('div', { class: 'card' }, el('h1', {}, title), ...content);
+/** The menu is hidden before enrollment, so these screens show the link themselves. */
+const guide = () => el('p', {}, el('a', { href: $('guide-link').href, target: '_blank', rel: 'noopener noreferrer' }, 'How to check off tasks'));
 
 function start() {
   show(card('Assistant App', el('p', {}, 'Scan the code that the instructor shows you.'),
@@ -38,7 +40,7 @@ function start() {
       if (link.kind !== 'ta') { return 'This code only shows the board. Ask for the assistant code.'; }
       open(link);
       return true;
-    })), { id: 'btn-scan-code' })));
+    })), { id: 'btn-scan-code' }), guide()));
 }
 
 function phase() {
@@ -52,7 +54,7 @@ function phase() {
       el('form', { onsubmit: attempt(async (e) => { e.preventDefault(); await client.enroll(input.value); }) },
         el('label', { for: 'ta-name' }, 'Your name'), input,
         el('p', { class: 'hint' }, 'The instructor and the other assistants see this name. It is not shown on the board.'),
-        el('button', { type: 'submit', class: 'btn btn-primary btn-block', id: 'btn-join' }, client.phase === 'refused' ? 'Try Again' : 'Join'))));
+        el('button', { type: 'submit', class: 'btn btn-primary btn-block', id: 'btn-join' }, client.phase === 'refused' ? 'Try Again' : 'Join')), guide()));
   } else if (client.phase === 'requesting') {
     show(card('Contacting the Instructor', el('p', { id: 'wait-text' }, 'This takes a few seconds.')));
   } else if (client.phase === 'pin') {

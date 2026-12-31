@@ -54,6 +54,15 @@ test('shared links show a preview, and share buttons use the share page', () => 
   }
 });
 
+test('links to the guides point to files in this repository', () => {
+  const repo = 'https://github.com/molnarai/leader-board/blob/main/';
+  for (const [page, guide] of [['index.html', 'instructor'], ['admin.html', 'instructor'], ['panel.html', 'assistant']]) {
+    const files = [...read(page).matchAll(/href="(https:\/\/github\.com[^"]*\.md)"/g)].map((m) => m[1].replace(repo, ''));
+    assert.deepStrictEqual(files, ['docs/' + guide + '-guide.md'], page);
+    assert.ok(fs.existsSync(path.join(__dirname, '../..', files[0])), files[0]);
+  }
+});
+
 test('every page has the same content security policy and no inline code', () => {
   const policies = new Set(pages.map((p) => (read(p).match(/Content-Security-Policy" content="([^"]+)"/) || [])[1]));
   assert.strictEqual(policies.size, 1);

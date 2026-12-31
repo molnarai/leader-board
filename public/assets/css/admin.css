@@ -14,6 +14,7 @@
 }
 .admin-head h1 { font-size: 1.35rem; }
 .admin-nav { margin-left: auto; display: flex; align-items: center; gap: .75rem 1.25rem; flex-wrap: wrap; }
+.admin-nav a.link-button { display: inline-flex; align-items: center; }   /* text centered as in the buttons */
 
 .tabs {
   display: flex;
