@@ -1,0 +1,119 @@
+/* Design tokens. Every color in the app comes from this file, so a theme only
+   has to set these values. Other style sheets must not contain colors
+   (tests/unit/test_site.js checks this).
+
+   Customizable by a theme: the "brand" group and the values derived from it.
+   Not customizable: status and podium colors, because they carry meaning. */
+
+@font-face {
+  font-family: Syncopate; font-weight: 400; font-display: swap;
+  src: url(../vendor/syncopate/syncopate-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Syncopate; font-weight: 700; font-display: swap;
+  src: url(../vendor/syncopate/syncopate-latin-700-normal.woff2) format("woff2");
+}
+
+:root {
+  --lb-font: Helvetica, Arial, sans-serif;
+  --lb-font-display: Syncopate, sans-serif;
+  --lb-radius: 4px;
+
+  /* paper: QR codes and printed tags are always dark on white */
+  --lb-paper: #ffffff;     --lb-paper-ink: #000000;
+
+  /* podium: the same in both modes */
+  --lb-gold: #c9971c;      --lb-gold-ink: #1a1a1a;
+  --lb-silver: #a3a7ad;    --lb-silver-ink: #1a1a1a;
+  --lb-bronze: #a05a2c;    --lb-bronze-ink: #ffffff;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  /* brand */
+  --lb-primary: #0078d4;         /* filled buttons, finished tasks */
+  --lb-primary-hover: #106ebe;
+  --lb-on-primary: #ffffff;
+  --lb-primary-text: #005a9e;    /* primary as text, icon or outline */
+  --lb-tint: #daeff9;            /* finished cell, hover */
+  --lb-tint-strong: #a9d3ec;
+  --lb-accent: #0078d4;          /* short rules */
+  --lb-header: #eef0f4;
+  --lb-on-header: #282c34;
+  /* surfaces and text */
+  --lb-page: #eef0f4;
+  --lb-surface: #ffffff;
+  --lb-surface-subtle: #f4f6f9;
+  --lb-input: #ffffff;
+  --lb-text: #282c34;
+  --lb-text-muted: #5f6673;
+  --lb-border: #c5cad3;
+  --lb-focus: #0078d4;
+  /* status */
+  --lb-ok: #1a7f37;
+  --lb-warn: #9a4a06;
+  --lb-danger: #b3261e;
+  --lb-danger-tint: #fdeceb;
+  /* overlays */
+  --lb-toast: #282c34;
+  --lb-on-toast: #ffffff;
+  --lb-toast-error: #ff9b94;
+  --lb-scrim: rgba(40, 44, 52, .5);
+  --lb-shadow: rgba(40, 44, 52, .2);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --lb-primary: #0078d4;
+  --lb-primary-hover: #106ebe;
+  --lb-on-primary: #ffffff;
+  --lb-primary-text: #8cc8ff;
+  --lb-tint: #2f4358;
+  --lb-tint-strong: #46647f;
+  --lb-accent: #0078d4;
+  --lb-header: #282c34;
+  --lb-on-header: #ffffff;
+  --lb-page: #000000;
+  --lb-surface: #282c34;
+  --lb-surface-subtle: #333945;
+  --lb-input: #3a3f4a;
+  --lb-text: #ffffff;
+  --lb-text-muted: #b4b8c0;
+  --lb-border: #555d6b;
+  --lb-focus: #8cc8ff;
+  --lb-ok: #4cc38a;
+  --lb-warn: #f0b37e;
+  --lb-danger: #ff9b94;
+  --lb-danger-tint: #4a3036;
+  --lb-toast: #46566b;
+  --lb-on-toast: #ffffff;
+  --lb-toast-error: #ff9b94;
+  --lb-scrim: rgba(0, 0, 0, .65);
+  --lb-shadow: rgba(0, 0, 0, .5);
+}
+
+body {
+  margin: 0;
+  background: var(--lb-page);
+  color: var(--lb-text);
+  font-family: var(--lb-font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { line-height: 1.3; text-wrap: balance; }
+a { color: var(--lb-primary-text); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--lb-focus);
+  outline-offset: 2px;
+}
+
+/* ---- Brand ------------------------------------------------------------ */
+.brand { display: inline-flex; align-items: center; gap: .5rem; color: inherit; text-decoration: none; flex: none; }
+.brand-logo {
+  width: 2rem; height: 2rem; flex: none;
+  background: currentColor;
+  -webkit-mask: url(../img/favicon.svg) center / contain no-repeat;
+          mask: url(../img/favicon.svg) center / contain no-repeat;
+}
+.wordmark { font-family: var(--lb-font-display); font-weight: 700; font-size: 1rem; }
+.accent-rule { border: 0; border-top: 3px solid var(--lb-accent); width: 56px; margin: 0 0 1rem; }

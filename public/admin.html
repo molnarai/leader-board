@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leader Board Instructor</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="alternate icon" href="assets/img/favicon.ico">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/panel.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script type="module" src="assets/js/admin.mjs"></script>
+</head>
+<body class="admin-body" data-view="loading">
+<header class="admin-head">
+  <span class="brand" data-brand><span class="brand-logo" aria-hidden="true"></span><span class="wordmark">molnar.ai</span></span>
+  <h1 id="admin-title">Instructor App</h1>
+  <nav class="admin-nav">
+    <span class="in-event" role="status"><span id="conn" class="conn conn-bad" aria-hidden="true">&#9679;</span> <span id="conn-text">Connecting</span></span>
+    <button type="button" id="btn-board" class="btn btn-primary in-event">Open Board</button>
+    <button type="button" id="btn-view-code" class="btn btn-ghost in-event">View-Only Code</button>
+    <button type="button" id="btn-home" class="link-button not-home">All events</button>
+    <button type="button" class="link-button" data-theme-toggle>Light mode</button>
+  </nav>
+</header>
+<div id="banner" class="banner" role="alert" hidden></div>
+
+<main class="admin-main view-home">
+  <section class="panel">
+    <h2>Your Events</h2>
+    <div id="event-list" class="table-wrap"></div>
+    <div class="row-actions">
+      <button type="button" id="btn-import" class="btn btn-ghost">Open Event File</button>
+      <input type="file" id="import-file" accept=".json" hidden aria-label="Event file">
+    </div>
+  </section>
+  <section class="panel">
+    <h2>New Event</h2>
+    <form id="new-form" class="stack">
+      <label for="new-title">Title</label>
+      <input type="text" id="new-title" required maxlength="80" placeholder="Python Bootcamp, Day 2">
+      <label for="new-count">Number of tasks</label>
+      <input type="number" id="new-count" min="1" max="35" value="7" required>
+      <label for="new-people">Number of participants</label>
+      <input type="number" id="new-people" min="0" max="400" value="20" required>
+      <p class="hint">Each participant gets an alias such as &ldquo;Brave Otter&rdquo;. You can add more later or use your own aliases.</p>
+      <div class="row-actions"><button type="submit" class="btn btn-primary">Create Event</button></div>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Themes</h2>
+    <p class="hint">Show your organization&rsquo;s logo and colors. You can choose a theme for each event.</p>
+    <div id="home-themes"></div>
+  </section>
+  <p class="hint">Events are stored only in this browser. Save an event to a file if you want to keep it or move it to another laptop.</p>
+</main>
+
+<main class="admin-main view-busy">
+  <section class="panel">
+    <h2>Open in Another Tab</h2>
+    <p>Only one tab can run an event at a time.</p>
+    <button type="button" id="btn-steal" class="btn btn-primary">Use It Here</button>
+  </section>
+</main>
+
+<div class="view-event">
+<p id="backup-hint" class="backup-hint" hidden>Recent results are only in this browser.
+  <button type="button" id="btn-backup-now" class="link-button">Save to a file</button></p>
+<div class="tabs" role="tablist">
+  <button type="button" class="tab" role="tab" data-tab="event" aria-selected="true">Event</button>
+  <button type="button" class="tab" role="tab" data-tab="participants" aria-selected="false">Participants</button>
+  <button type="button" class="tab" role="tab" data-tab="assistants" aria-selected="false">Assistants</button>
+  <button type="button" class="tab" role="tab" data-tab="podium" aria-selected="false">Podium</button>
+  <button type="button" class="tab" role="tab" data-tab="activity" aria-selected="false">Activity</button>
+  <button type="button" class="tab" role="tab" data-tab="look" aria-selected="false">Look</button>
+  <button type="button" class="tab" role="tab" data-tab="backup" aria-selected="false">Backup</button>
+</div>
+
+<main class="admin-main">
+  <section class="panel" id="tab-event" role="tabpanel">
+    <h2>Event</h2>
+    <form id="event-form" class="stack">
+      <label for="ev-title">Title</label>
+      <input type="text" id="ev-title" required maxlength="80">
+      <label for="ev-tasks">Tasks, one per line</label>
+      <textarea id="ev-tasks" rows="8"></textarea>
+      <p class="hint">Short labels fit best, because each task is a narrow column on the board.</p>
+      <label class="check"><input type="checkbox" id="ev-undo-on"> Assistants can undo a check only for a limited time</label>
+      <label for="ev-undo">Minutes</label>
+      <input type="number" id="ev-undo" min="1" max="1440">
+      <label for="ev-ties">Same place when finishing within (minutes)</label>
+      <input type="number" id="ev-ties" min="0" max="60" step="any" required>
+      <p class="hint">The time starts when the first participant takes the place. With 0, everyone gets a separate place.
+         A change does not affect podium places already taken.</p>
+      <label class="check"><input type="checkbox" id="ev-confirm"> Ask assistants to confirm every check</label>
+      <label class="check"><input type="checkbox" id="ev-signed"> Accept only signed name tags</label>
+      <p class="hint">Signed tags cannot be made up by participants. If you change this, print the tags again.</p>
+      <div class="row-actions"><button type="submit" class="btn btn-primary">Save</button></div>
+    </form>
+
+    <h2>Relays</h2>
+    <p class="hint">Devices exchange encrypted messages through these servers. This laptop uses all of them, so the event
+       continues if one fails. Public relays are free and come without any guarantee.</p>
+    <form id="relay-form" class="stack">
+      <label for="ev-relays">Addresses, one per line</label>
+      <textarea id="ev-relays" rows="3" spellcheck="false"></textarea>
+      <div id="relay-results" aria-live="polite"></div>
+      <div class="row-actions">
+        <button type="submit" class="btn btn-primary">Save Relays</button>
+        <button type="button" id="btn-relay-test" class="btn btn-ghost">Test</button>
+        <button type="button" id="btn-relay-default" class="btn btn-ghost">Use Defaults</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" id="tab-participants" role="tabpanel" hidden>
+    <h2>Name Tags</h2>
+    <p class="hint">Each tag has an alias, a line for the name and a QR code. Hand them out in any order. If you need to know who
+       has which alias, keep that list yourself: this app never stores real names.</p>
+    <div class="row-actions"><button type="button" id="btn-print" class="btn btn-primary">Print Tags</button></div>
+    <h3>With printed names</h3>
+    <ol>
+      <li>Download the list and fill in the Name column in Excel. Keep the order of the rows.</li>
+      <li>Download the tags and open them in Word.</li>
+      <li>In Word, choose Mailings, Select Recipients, Use an Existing List, and pick your list.</li>
+      <li>Choose Finish &amp; Merge.</li>
+    </ol>
+    <div class="row-actions">
+      <button type="button" id="btn-names" class="btn btn-ghost">Download List (CSV)</button>
+      <button type="button" id="btn-word" class="btn btn-ghost">Download Tags (Word)</button>
+    </div>
+
+    <h2>Add Participants</h2>
+    <form id="generate-form" class="inline-form">
+      <label for="gen-count">Create</label>
+      <input type="number" id="gen-count" min="1" max="400" value="5" required>
+      <span>new aliases</span>
+      <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+    <form id="paste-form" class="stack">
+      <label for="paste-list">Or add your own, one per line</label>
+      <textarea id="paste-list" rows="4" placeholder="Brave Otter&#10;Team Seven"></textarea>
+      <p class="hint">Do not use real names or usernames.</p>
+      <div id="paste-problems" aria-live="polite"></div>
+      <div class="row-actions"><button type="submit" class="btn btn-ghost">Add</button></div>
+    </form>
+
+    <h2 id="people-count">Participants</h2>
+    <div class="row-actions"><button type="button" id="btn-standings" class="btn btn-ghost">Download Standings (CSV)</button></div>
+    <div id="people-list" class="table-wrap"></div>
+  </section>
+
+  <section class="panel" id="tab-assistants" role="tabpanel" hidden>
+    <h2>Add Assistants</h2>
+    <div id="enroll-open">
+      <p>Assistants scan a code with their phone and read you a PIN. Show the code only to them.</p>
+      <button type="button" id="btn-enroll-open" class="btn btn-primary">Show Code</button>
+    </div>
+    <div id="enroll-panel" class="enroll" hidden>
+      <div>
+        <div id="enroll-qr" class="qr-box"></div>
+        <p>Closes in <strong id="enroll-left">5:00</strong></p>
+        <div class="row-actions"><span id="enroll-copy"></span><button type="button" id="btn-enroll-close" class="btn btn-ghost">Close Now</button></div>
+      </div>
+      <div>
+        <h3>Waiting for approval</h3>
+        <p class="hint">Type the PIN that the assistant reads to you in person.</p>
+        <p id="pending-empty">Nobody is waiting.</p>
+        <div id="pending-list"></div>
+      </div>
+    </div>
+    <h2>Assistants</h2>
+    <div id="ta-list" class="table-wrap"></div>
+  </section>
+
+  <section class="panel" id="tab-podium" role="tabpanel" hidden>
+    <h2>Podium</h2>
+    <p class="hint">The first three to finish all tasks take a place. It stays even if a check is undone later. Revoke a place only
+       to correct a mistake.</p>
+    <div id="award-list" class="table-wrap"></div>
+  </section>
+
+  <section class="panel" id="tab-activity" role="tabpanel" hidden>
+    <h2>Activity</h2>
+    <label class="check"><input type="checkbox" id="only-flagged"> Show only repeated check-and-undo</label>
+    <div id="activity-list" class="table-wrap"></div>
+    <h2>Like</h2>
+    <p id="likes"></p>
+    <div class="row-actions">
+      <button type="button" id="btn-like" class="btn btn-ghost">Like This App</button>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fleader-board.molnar.ai%2Fshare%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-look" role="tabpanel" hidden>
+    <h2>Look of This Event</h2>
+    <div id="themes"></div>
+  </section>
+
+  <section class="panel" id="tab-backup" role="tabpanel" hidden>
+    <h2>Save to a File</h2>
+    <p>The file holds the whole event, including its keys. With it, another laptop can take over, and assistants and
+       displays continue without a new code.</p>
+    <p id="backup-last" class="hint"></p>
+    <form id="backup-form" class="stack">
+      <div class="hint" id="pass-rules">
+        <p>The passphrase must:</p>
+        <ul>
+          <li>have at least 10 characters</li>
+          <li>not start or end with a space</li>
+        </ul>
+        <p>Three or four random words work well. Write it down: without it, nobody can open the file, including us.</p>
+      </div>
+      <label for="pass-1">Passphrase</label>
+      <input type="password" id="pass-1" autocomplete="new-password" aria-describedby="pass-1-note pass-rules">
+      <p class="field-note" id="pass-1-note" aria-live="polite"></p>
+      <label for="pass-2">Repeat the passphrase</label>
+      <input type="password" id="pass-2" autocomplete="new-password" aria-describedby="pass-2-note">
+      <p class="field-note" id="pass-2-note" aria-live="polite"></p>
+      <div class="row-actions"><button type="submit" class="btn btn-primary">Save File</button></div>
+    </form>
+    <h2>Delete Event</h2>
+    <button type="button" id="btn-delete" class="btn btn-danger">Delete Event</button>
+  </section>
+</main>
+</div>
+
+<footer class="admin-foot"><a class="credit" data-credit hidden href="https://leader-board.molnar.ai/">Powered by Molnar.AI</a></footer>
+<div id="print" class="print"></div>
+<div id="toasts" class="toasts" aria-live="assertive"></div>
+</body>
+</html>

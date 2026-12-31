@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leader Board Assistant</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="alternate icon" href="assets/img/favicon.ico">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/panel.css">
+<script type="module" src="assets/js/panel.mjs"></script>
+</head>
+<body class="panel-body">
+<header class="panel-head">
+  <div class="panel-head-row">
+    <span class="brand" data-brand><span class="brand-logo" aria-hidden="true"></span><span class="wordmark">molnar.ai</span></span>
+    <span id="panel-title" class="panel-title">Leader Board</span>
+  </div>
+  <div class="search-row when-enrolled">
+    <div class="search-wrap">
+      <input type="search" id="search" class="search" inputmode="search" autocomplete="off" autocapitalize="none"
+             placeholder="Search alias" aria-label="Search participants">
+      <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+    <button type="button" id="btn-scan" class="btn btn-primary">Scan Tag</button>
+  </div>
+</header>
+
+<main class="panel-main">
+  <div id="screen" class="panel-screen"></div>
+  <div id="results" class="results when-enrolled"></div>
+</main>
+
+<footer class="panel-foot">
+  <span class="who" role="status"><span id="conn" class="conn conn-bad" aria-hidden="true">&#9679;</span> <span id="conn-text"></span></span>
+  <nav class="when-enrolled">
+    <button type="button" id="btn-recent" class="link-button">Recent</button>
+    <button type="button" id="btn-like" class="link-button">Like</button>
+    <button type="button" id="btn-menu" class="link-button">More</button>
+  </nav>
+  <a class="credit" data-credit hidden href="https://leader-board.molnar.ai/">Powered by Molnar.AI</a>
+</footer>
+<dialog id="menu" class="modal menu" aria-label="More">
+  <button type="button" class="btn btn-ghost btn-block" data-theme-toggle>Light mode</button>
+  <a class="btn btn-ghost btn-block" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fleader-board.molnar.ai%2Fshare%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+  <button type="button" id="btn-wipe" class="btn btn-danger btn-block">Delete Data on This Phone</button>
+  <button type="button" id="btn-menu-close" class="btn btn-primary btn-block">Close</button>
+</dialog>
+<div id="toasts" class="toasts" aria-live="assertive"></div>
+</body>
+</html>

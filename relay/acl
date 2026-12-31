@@ -1,0 +1,2 @@
+# All events use topics below lb/. Everything else is refused.
+topic readwrite lb/#

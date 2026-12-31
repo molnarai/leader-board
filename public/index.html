@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leader Board for Classrooms and Workshops</title>
+<meta name="description" content="A free live leader board for classes and workshops. Assistants check off tasks on their phones and the projector updates. No accounts, no installation, no real names.">
+<link rel="canonical" href="https://leader-board.molnar.ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="molnar.ai">
+<meta property="og:title" content="Leader Board for Classrooms and Workshops">
+<meta property="og:description" content="Assistants check off tasks on their phones and the projector updates. No accounts, no installation, no real names.">
+<meta property="og:url" content="https://leader-board.molnar.ai/">
+<meta property="og:image" content="https://leader-board.molnar.ai/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="A leader board with five participants and their finished tasks">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="alternate icon" href="assets/img/favicon.ico">
+<link rel="apple-touch-icon" href="assets/img/favicon-192.png">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body class="home-body">
+<header class="home-head">
+  <a class="brand" href="https://molnar.ai/"><span class="brand-logo" aria-hidden="true"></span><span class="wordmark">molnar.ai</span></a>
+  <button type="button" class="link-button" data-theme-toggle>Light mode</button>
+</header>
+
+<main class="home-main">
+  <h1>Leader Board</h1>
+  <p class="lead">A live leader board for classes and workshops. Assistants check off finished tasks on their
+     phones, and the board on the projector updates.</p>
+  <p class="start"><a class="btn btn-primary" href="admin.html">Open the Instructor App</a>
+     <a class="btn btn-ghost" href="https://github.com/molnarai/leader-board/blob/main/docs/instructor-guide.md">Read the Guide</a></p>
+  <p class="status" role="note"><strong>First release.</strong> Try it with your own phones and projector before
+     you use it in an event.</p>
+
+  <table class="sample">
+    <caption>What the room sees</caption>
+    <thead><tr><th scope="col">Participant</th><th scope="col">Tasks</th><th scope="col">Done</th></tr></thead>
+    <tbody>
+      <tr><td><span class="place place-1">1st</span> Brave Otter</td><td><span class="bar bar-5"></span></td><td>5/5</td></tr>
+      <tr><td><span class="place place-2">2nd</span> Lunar Falcon</td><td><span class="bar bar-5"></span></td><td>5/5</td></tr>
+      <tr><td>Quiet Bison</td><td><span class="bar bar-4"></span></td><td>4/5</td></tr>
+      <tr><td>Zesty Walrus</td><td><span class="bar bar-3"></span></td><td>3/5</td></tr>
+      <tr><td>Topaz Heron</td><td><span class="bar bar-1"></span></td><td>1/5</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Set up the event.</strong> Enter the tasks on your laptop. The app creates an alias such as
+        &ldquo;Brave Otter&rdquo; for each participant and prints name tags with QR codes.</li>
+    <li><strong>Add your assistants.</strong> They scan a code with their own phone and read you a six-digit PIN.</li>
+    <li><strong>Start.</strong> An assistant scans a name tag and taps the finished task. The first three to
+        finish everything take 1st, 2nd and 3rd place.</li>
+  </ol>
+
+  <h2>What happens to the data</h2>
+  <ul>
+    <li>Participants appear only by alias. The app never asks for their real names.</li>
+    <li>The event is stored in the instructor&rsquo;s browser. There are no accounts and no server of ours.</li>
+    <li>Devices exchange encrypted messages through a public relay, or through one you run yourself. The relay
+        cannot read them, but it can see the internet addresses of the devices.</li>
+    <li>This site has no analytics and no trackers.</li>
+  </ul>
+</main>
+
+<footer class="home-foot">
+  <a href="https://github.com/molnarai/leader-board">Source code (MIT license)</a>
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fleader-board.molnar.ai%2Fshare%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+  <a href="https://molnar.ai/">molnar.ai</a>
+</footer>
+</body>
+</html>

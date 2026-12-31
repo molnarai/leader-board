@@ -1,0 +1,33 @@
+/* Home page. */
+.home-head, .home-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  background: var(--lb-header); color: var(--lb-on-header);
+  padding: .5rem max(1rem, calc((100vw - 800px) / 2));
+}
+.home-foot { padding-block: 1rem; font-size: .95rem; }
+.home-main { max-width: 800px; margin: 0 auto; padding: 2.5rem 1rem 3rem; line-height: 1.8; }
+.home-main h1 { font-family: var(--lb-font-display); font-size: clamp(1.5rem, 6vw, 2.6rem); margin: 0 0 .75rem; }
+.home-main h2 { margin-top: 2.5rem; }
+.home-main li { margin-bottom: .5rem; }
+.lead { font-size: 1.2rem; margin: 0 0 1.5rem; }
+.start { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1.5rem; }
+.status { background: var(--lb-tint); border-left: 4px solid var(--lb-accent); border-radius: var(--lb-radius); padding: .75rem 1rem; }
+
+.sample { background: var(--lb-surface); border-radius: var(--lb-radius); margin: 2rem 0; font-size: 1.05rem; }
+.sample caption { text-align: left; color: var(--lb-text-muted); font-size: .95rem; padding-bottom: .4rem; }
+.sample td:first-child { font-weight: 700; }
+/* Five equal segments; --done of them are filled. */
+.bar {
+  --seg: 1.6rem;
+  display: block; height: 1rem; width: calc(5 * var(--seg));
+  background: linear-gradient(var(--lb-primary) 0 0) left / calc(var(--done) * var(--seg)) 100% no-repeat, var(--lb-tint);
+  -webkit-mask: repeating-linear-gradient(90deg, black 0 calc(var(--seg) - 4px), transparent 0 var(--seg));
+          mask: repeating-linear-gradient(90deg, black 0 calc(var(--seg) - 4px), transparent 0 var(--seg));
+}
+.bar-1 { --done: 1; } .bar-3 { --done: 3; } .bar-4 { --done: 4; } .bar-5 { --done: 5; }
+@media (max-width: 30rem) { .bar { --seg: 1rem; } }
+
+/* Page for links in posts, /share/. */
+.share-main { text-align: center; }
+.share-main .start { justify-content: center; }
+.share-main img { display: block; width: 100%; height: auto; border-radius: var(--lb-radius); margin: 0 0 1.5rem; }

@@ -1,2 +1,44 @@
-# leader-board
-Leader Board is a serverless web app for classes and workshops in which teaching assistants check off participants' finished tasks on their phones and a projected board updates the rankings live, with participants shown only by alias and devices syncing through encrypted, signed messages over an MQTT relay.
+# Leader Board
+
+A live leader board for classes and workshops, at https://leader-board.molnar.ai.
+
+An instructor sets up an event on a laptop. Teaching assistants check off finished tasks on their phones, and the board on the projector updates. There is no application server: devices exchange encrypted, signed messages through a public or self-hosted MQTT relay. Participants appear only by alias.
+
+**Status: first release.** All pages work and pass automated tests in Chrome. Tests with iPhones and Android phones, printed tags and the mail merge in Word are still open.
+
+## Documents
+
+- [Instructor guide](docs/instructor-guide.md): set up and run an event
+- [Your own relay](relay/README.md): run the message server yourself
+- [Implementation plan](docs/implementation-plan.md): decisions, architecture and milestones
+- [Design](docs/design.md)
+- [Technical requirements](docs/technical-requirements.md)
+
+## Development
+
+There is no build step. Serve `public/` with any static web server:
+
+```bash
+python3 -m http.server 8000 --directory public
+node --test tests/unit/*.*js              # logic, protocol, static files
+node --test tests/e2e/app.test.mjs   # the whole app in headless Chrome
+```
+
+The browser test needs Node 22 and Chrome. It uses its own small relay and blocks all other network access. Two slower tests are run by hand: `tests/e2e/hidden-tab.mjs` (16 minutes, the instructor app in a hidden tab) and `tests/load/load.mjs` (200 participants, [on your own relay](relay/README.md#capacity)). Never run automated tests against public relays.
+
+| Path | Content |
+|---|---|
+| `public/` | The site, published as it is |
+| `public/assets/js/core/` | Logic without page access, tested in Node |
+| `public/assets/css/tokens.css` | All colors and fonts |
+| `public/assets/vendor/` | Pinned libraries, downloaded by `tools/fetch-vendor.sh` |
+| `relay/` | Kit for a self-hosted relay |
+| `tests/unit/`, `tests/e2e/` | Tests, run before every publish |
+
+Every push to `main` runs the tests and publishes the site with GitHub Pages.
+
+For posts, share <https://leader-board.molnar.ai/share/>: a short page with a preview picture. The page is `public/share/index.html`, the picture `public/assets/img/share.png`.
+
+## License
+
+MIT. The libraries in `public/assets/vendor/` have their own licenses, listed in `VERSIONS.txt` there. Logos are not covered by the MIT license.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leader Board</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="alternate icon" href="assets/img/favicon.ico">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/board.css">
+<script defer src="assets/js/paging.js"></script>
+<script type="module" src="assets/js/board.mjs"></script>
+</head>
+<body class="board-body">
+<div id="board" class="board">
+  <header class="masthead">
+    <div class="masthead-brand">
+      <a class="brand" href="./" data-brand><span class="brand-logo" aria-hidden="true"></span><span class="wordmark">molnar.ai</span></a>
+    </div>
+    <div class="masthead-title">
+      <h1 id="board-title">Leader Board</h1>
+      <hr class="accent-rule" aria-hidden="true">
+    </div>
+    <div class="masthead-controls">
+      <div id="pager" class="pager" hidden>
+        <button type="button" id="page-prev" class="ctl" aria-label="Previous page" aria-controls="rows">&lsaquo;</button>
+        <span id="page-indicator" class="page-indicator" aria-live="polite" aria-atomic="true">1 / 1</span>
+        <button type="button" id="page-next" class="ctl" aria-label="Next page" aria-controls="rows">&rsaquo;</button>
+        <div class="idle-rule" id="idle-rule" hidden><span id="idle-fill"></span></div>
+      </div>
+      <button type="button" id="btn-fullscreen" class="ctl" aria-label="Toggle fullscreen" title="Fullscreen (F)">&#9974;</button>
+      <button type="button" id="btn-columns" class="ctl" aria-pressed="false" aria-label="Two columns" disabled><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 1h18v14H1zM10 1v14"/></svg></button>
+      <button type="button" id="btn-smaller" class="ctl" aria-label="Smaller text" title="Smaller text (-)">A&minus;</button>
+      <button type="button" id="btn-larger" class="ctl" aria-label="Larger text" title="Larger text (+)">A+</button>
+      <button type="button" id="btn-settings" class="ctl" aria-label="Board settings" aria-expanded="false" title="Settings (S)">&#9881;</button>
+      <span id="conn" class="conn conn-ok" role="status" aria-label="Connection status" title="Waiting for data">&#9679;</span>
+    </div>
+  </header>
+
+  <div id="settings" class="settings-popover" hidden>
+    <h2>Board Settings</h2>
+    <label for="set-pagesize">Rows per page</label>
+    <select id="set-pagesize">
+      <option value="0">Auto (fit the screen)</option>
+      <option value="10">10</option>
+      <option value="15">15</option>
+      <option value="20">20</option>
+      <option value="25">25</option>
+      <option value="30">30</option>
+      <option value="-1">All (scroll)</option>
+    </select>
+    <label class="check"><input type="checkbox" id="set-podium" checked> Pin winners on every page</label>
+    <label class="check"><input type="checkbox" id="set-autoadvance"> Advance pages automatically</label>
+    <label class="check"><input type="checkbox" id="set-dark"> Dark board (for a darkened room)</label>
+    <p class="hint">Page&nbsp;Down / Page&nbsp;Up or &larr; &rarr; to page. The board returns to the top
+       after <span id="idle-seconds">60</span>&nbsp;s without a keystroke or click.</p>
+  </div>
+
+  <div class="grid-heads" id="grid-head" aria-hidden="true"></div>
+
+  <section id="podium" class="podium" hidden aria-label="Winners"></section>
+  <div id="rows" class="rows" role="table" aria-label="Leader board standings"></div>
+
+  <p id="board-message" class="board-message" hidden></p>
+  <footer class="board-foot" data-credit hidden><a class="credit" href="https://leader-board.molnar.ai/">Powered by Molnar.AI</a></footer>
+</div>
+<div id="toasts" class="toasts" aria-live="assertive"></div>
+</body>
+</html>

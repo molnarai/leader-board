@@ -1,0 +1,240 @@
+/* Leader board. One --board-scale drives every dimension, so the font-size
+   stepper changes the whole layout without a refetch. */
+
+.board-body {
+  --board-scale: 1;
+  --column-gap: 2.5rem;
+  --cell: calc(2.6rem * var(--board-scale));
+  --row-gap: calc(.35rem * var(--board-scale));
+  overflow: hidden;
+  background: var(--lb-surface);
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0 calc(1rem * var(--board-scale)) calc(.5rem * var(--board-scale));
+  /* Keeps the name and its check marks within one eye movement on a wide
+     projector instead of stretching them to opposite edges. */
+  max-width: calc(86rem * var(--board-scale));
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---- Masthead: the header color runs to both screen edges --------------- */
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--lb-header);
+  color: var(--lb-on-header);
+  box-shadow: 0 0 0 100vmax var(--lb-header);
+  clip-path: inset(0 -100vmax);
+  padding: calc(.5rem * var(--board-scale)) 0;
+  flex: none;
+}
+.masthead .brand-logo { width: calc(2.2rem * var(--board-scale)); height: calc(2.2rem * var(--board-scale)); }
+.masthead .wordmark { font-size: calc(1rem * var(--board-scale)); }
+.masthead-title { flex: 1 1 auto; min-width: 0; }
+.masthead-title h1 {
+  font-size: calc(1.5rem * var(--board-scale));
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.masthead-title .accent-rule { margin: .35rem 0 0; }
+.masthead-controls { display: flex; align-items: center; gap: .4rem; flex: none; }
+
+.ctl {
+  font: inherit;
+  font-weight: 700;
+  font-size: calc(1rem * var(--board-scale));
+  min-width: 44px;
+  min-height: 44px;
+  padding: .3rem .6rem;
+  color: var(--lb-primary-text);
+  background: var(--lb-surface);
+  border: 1px solid var(--lb-border);
+  border-radius: var(--lb-radius);
+  cursor: pointer;
+}
+.ctl:hover { background: var(--lb-tint); }
+.ctl:disabled { opacity: .4; cursor: not-allowed; background: var(--lb-surface); }
+.ctl[aria-pressed="true"] { background: var(--lb-primary); border-color: var(--lb-primary); color: var(--lb-on-primary); }
+.ctl svg { display: block; margin: auto; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.pager { display: flex; align-items: center; gap: .3rem; position: relative; }
+.page-indicator {
+  font-weight: 700;
+  font-size: calc(1rem * var(--board-scale));
+  min-width: 4ch;
+  text-align: center;
+}
+/* Fills over the last 10 s before the board returns to page 1. */
+.idle-rule {
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 3px;
+  background: var(--lb-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.idle-rule span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--lb-accent);
+}
+
+/* On its own plate, so the status stays readable on any header color. */
+.conn { font-size: 1.1rem; line-height: 1; padding: .3rem; background: var(--lb-surface); border-radius: 999px; }
+
+/* Controls fade in fullscreen after 5 s idle; the page indicator stays. */
+.board-body.hide-chrome .masthead-controls .ctl,
+.board-body.hide-chrome .conn { opacity: 0; transition: opacity .4s ease; }
+.masthead-controls .ctl, .conn { transition: opacity .25s ease; }
+
+/* ---- Grid ------------------------------------------------------------- */
+.grid-head, .row {
+  display: grid;
+  grid-template-columns:
+    calc(3.2rem * var(--board-scale))
+    minmax(0, 1fr)
+    repeat(var(--challenge-count, 7), var(--cell))
+    calc(4.2rem * var(--board-scale));
+  align-items: center;
+  gap: calc(.4rem * var(--board-scale));
+}
+.grid-head {
+  flex: none;
+  padding: calc(.35rem * var(--board-scale)) 0;
+  font-size: calc(.8rem * var(--board-scale));
+  font-weight: 700;
+  color: var(--lb-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 2px solid var(--lb-primary-text);
+}
+.grid-head .col-c, .grid-head .col-total { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.rows { flex: 1 1 auto; overflow: hidden; }
+.rows.scrolling { overflow-y: auto; }
+
+.row {
+  padding: calc(.3rem * var(--board-scale)) 0;
+  margin-bottom: var(--row-gap);
+  border-bottom: 1px solid var(--lb-border);
+  font-size: calc(1.15rem * var(--board-scale));
+  background: var(--lb-surface);
+}
+.row .rank { font-weight: 700; color: var(--lb-text-muted); }
+.row .rank, .grid-head .col-rank { text-align: right; padding-right: .4rem; }
+.row .name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .name .username { font-weight: 400; color: var(--lb-text-muted); font-size: .8em; margin-left: .5em; }
+.row .total { text-align: center; font-weight: 700; color: var(--lb-primary-text); }
+
+.cell {
+  height: calc(var(--cell) * .86);
+  border: 1px solid var(--lb-border);
+  border-radius: var(--lb-radius);
+  display: grid;
+  place-items: center;
+  background: var(--lb-surface);
+}
+.cell.done { background: var(--lb-tint); border-color: var(--lb-tint-strong); }
+.cell svg { width: 70%; height: 70%; stroke: var(--lb-primary-text); stroke-width: 2.5; fill: none; }
+.cell.flash { animation: cell-flash 1.1s ease-out 1; }
+@keyframes cell-flash {
+  0%   { background: var(--lb-primary); }
+  40%  { background: var(--lb-tint-strong); }
+  100% { background: var(--lb-tint); }
+}
+
+/* ---- Two columns: places run down the left column, then the right ------ */
+.board.two-columns { max-width: calc(174rem * var(--board-scale)); }
+.two-columns .grid-heads, .two-columns .rows, .two-columns .podium:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--column-gap) * var(--board-scale));
+  align-content: start;
+}
+.two-columns .rows, .two-columns .podium:not([hidden]) {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--lines, 1), auto);
+}
+
+/* ---- Podium ----------------------------------------------------------- */
+/* A shadow, not a border, so winners line up with everyone else. */
+.row.awarded { box-shadow: inset 6px 0 var(--award-color, var(--lb-primary-text)); }
+.row.award-1 { --award-color: var(--lb-gold); --award-ink: var(--lb-gold-ink); }
+.row.award-2 { --award-color: var(--lb-silver); --award-ink: var(--lb-silver-ink); }
+.row.award-3 { --award-color: var(--lb-bronze); --award-ink: var(--lb-bronze-ink); }
+.place-label {
+  display: inline-block;
+  font-size: .72em;
+  font-weight: 700;
+  color: var(--award-ink, var(--lb-on-primary));
+  background: var(--award-color, var(--lb-primary-text));
+  border-radius: 999px;
+  padding: .1em .6em;
+  margin-right: .5em;
+  vertical-align: middle;
+}
+/* The leader carries the accent color. */
+.row.award-1 .name::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  border-top: 3px solid var(--lb-accent);
+  margin-top: .15em;
+}
+.podium {
+  flex: none;
+  /* Token, not a literal tint: the dark board has its own value, so the
+     pinned winners keep their contrast instead of going light-on-light. */
+  background: var(--lb-surface-subtle);
+  border-bottom: 2px solid var(--lb-primary-text);
+  padding: calc(.2rem * var(--board-scale)) 0;
+  margin-bottom: calc(.3rem * var(--board-scale));
+}
+.podium .row { background: transparent; border-bottom: 0; margin-bottom: 0; }
+.row.new-award { animation: award-glow 2s ease-out 1; }
+@keyframes award-glow {
+  0%   { background: var(--lb-tint-strong); }
+  100% { background: var(--lb-surface); }
+}
+
+.board-message {
+  text-align: center;
+  color: var(--lb-text-muted);
+  font-size: calc(1.2rem * var(--board-scale));
+  padding: 2rem;
+}
+
+/* ---- Settings popover ------------------------------------------------- */
+.settings-popover {
+  position: absolute;
+  right: 1rem;
+  top: calc(4rem * var(--board-scale));
+  background: var(--lb-surface);
+  border: 1px solid var(--lb-border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  width: min(22rem, calc(100vw - 2rem));
+  box-shadow: 0 8px 24px var(--lb-shadow);
+  z-index: 40;
+}
+.settings-popover h2 { margin-top: 0; font-size: 1.05rem; }
+.settings-popover label { font-weight: 700; display: block; margin-top: .75rem; }
+.settings-popover .hint { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.flash, .row.new-award { animation: none; }
+}
+
+.masthead .brand-custom img { max-height: calc(3.4rem * var(--board-scale)); max-width: calc(14rem * var(--board-scale)); }
+.masthead .brand-custom { font-size: calc(1.1rem * var(--board-scale)); }
+.board-foot { flex: none; text-align: right; padding-top: .25rem; }
