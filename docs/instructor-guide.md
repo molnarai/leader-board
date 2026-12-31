@@ -24,7 +24,7 @@ flowchart TD
 
 ### 1. Create the event
 
-Open https://leader-board.molnar.ai/admin.html, enter a title, the number of tasks and the number of participants, and choose **Create Event**. An event can have up to 35 tasks and 400 participants.
+Open https://leaderboard.molnar.ai/admin.html, enter a title, the number of tasks and the number of participants, and choose **Create Event**. An event can have up to 35 tasks and 400 participants.
 
 <img src="img/instructor-new-event.png" width="720" alt="The New Event form with title, number of tasks and number of participants">
 

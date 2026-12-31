@@ -38,7 +38,7 @@ test('local links and assets exist', () => {
 });
 
 test('shared links show a preview, and share buttons use the share page', () => {
-  const site = 'https://leader-board.molnar.ai/';
+  const site = 'https://leaderboard.molnar.ai/';
   for (const [page, url] of [['index.html', site], ['share/index.html', site + 'share/']]) {
     const og = Object.fromEntries([...read(page).matchAll(/property="og:([\w:]+)" content="([^"]+)"/g)].map((m) => [m[1], m[2]]));
     assert.strictEqual(og.url, url);

@@ -78,7 +78,7 @@ test('event files open only with the right passphrase', async () => {
 test('links round-trip and reject anything else', () => {
   const v = { eventId: 'abcd2345', secret: random(32), fp: b64(random(32)), relays: [DEFAULT_RELAYS[1], 'wss://relay.example.org/mqtt'] };
   for (const kind of ['ta', 'view']) {
-    const link = makeLink('https://leader-board.molnar.ai/admin.html', kind, v);
+    const link = makeLink('https://leaderboard.molnar.ai/admin.html', kind, v);
     const p = parseLink(link);
     assert.deepStrictEqual(p, { kind, ...v });
     assert.ok(link.length < 300);

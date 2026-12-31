@@ -108,8 +108,8 @@ Signing keys are separate from this hierarchy:
 The enrollment code and the view-only code are links. All values are in the fragment, the part after `#`, which browsers do not send to the web server:
 
 ```
-https://leader-board.molnar.ai/panel.html#lb1/ta/<event>/<secret>/<fingerprint>/<relays>
-https://leader-board.molnar.ai/board.html#lb1/view/<event>/<secret>/<fingerprint>/<relays>
+https://leaderboard.molnar.ai/panel.html#lb1/ta/<event>/<secret>/<fingerprint>/<relays>
+https://leaderboard.molnar.ai/board.html#lb1/view/<event>/<secret>/<fingerprint>/<relays>
 ```
 
 | Part | Content |
@@ -433,7 +433,7 @@ The column "Assistants' code" is someone who has the code, for example from a ph
 - **Removed assistants.** Their actions are refused at once, but they keep the session secret. They could still read messages of the event with their own software. The secret does not change during an event.
 - **Signed name tags.** The name tag key comes from the session secret, so they protect against participants, not against someone who has the assistants' code.
 - **The instructor's laptop.** Whoever has access to the browser profile controls the event. Its keys are not encrypted there.
-- **The website.** Users trust the code that `leader-board.molnar.ai` delivers, as with any web app.
+- **The website.** Users trust the code that `leaderboard.molnar.ai` delivers, as with any web app.
 - **Relay connections and the content security policy.** The policy is set in the pages, because GitHub Pages does not allow custom headers. It does not apply to the relay worker, which connects to any relay address that the app accepts.
 
 ## 9. Code
@@ -510,7 +510,7 @@ Old event files and logs must stay readable. An older event without a newer sett
 flowchart LR
   push["Push to main"] --> unit["Unit tests"] & e2e["Browser tests"]
   unit & e2e -->|both pass| publish["Upload public/"]
-  publish --> site["GitHub Pages<br/>leader-board.molnar.ai"]
+  publish --> site["GitHub Pages<br/>leaderboard.molnar.ai"]
 ```
 
 Pull requests run the tests but do not publish.

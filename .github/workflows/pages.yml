@@ -1,4 +1,4 @@
-# Tests the app, then publishes public/ to https://leader-board.molnar.ai
+# Tests the app, then publishes public/ to https://leaderboard.molnar.ai
 name: Test and publish
 
 on:

@@ -12,7 +12,7 @@ For a relay on a public server, see [Your Own Relay](../relay/README.md). It als
 | Try a relay on one computer | [Quick trial](#quick-trial-on-one-computer), 5 minutes |
 | Connect phones and other computers in the room | [Relay for the room](#relay-for-the-room). Set it up some days before the event |
 
-A local relay replaces only the relay. Every device still needs the internet to open the app from https://leader-board.molnar.ai.
+A local relay replaces only the relay. Every device still needs the internet to open the app from https://leaderboard.molnar.ai.
 
 ## Quick Trial on One Computer
 

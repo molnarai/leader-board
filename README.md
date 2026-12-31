@@ -1,6 +1,6 @@
 # Leader Board
 
-A live leader board for classes and workshops, at https://leader-board.molnar.ai.
+A live leader board for classes and workshops, at https://leaderboard.molnar.ai.
 
 An instructor sets up an event on a laptop. Teaching assistants check off finished tasks on their phones, and the board on the projector updates. There is no application server: devices exchange encrypted, signed messages through a public or self-hosted MQTT relay. Participants appear only by alias.
 
@@ -54,7 +54,7 @@ The browser test needs Node 22 and Chrome. It uses its own small relay and block
 
 Every push to `main` runs the tests and publishes the site with GitHub Pages.
 
-For posts, share <https://leader-board.molnar.ai/share/>: a short page with a preview picture. The page is `public/share/index.html`, the picture `public/assets/img/share.png`.
+For posts, share <https://leaderboard.molnar.ai/share/>: a short page with a preview picture. The page is `public/share/index.html`, the picture `public/assets/img/share.png`.
 
 ## License
 
