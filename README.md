@@ -40,7 +40,7 @@ node --test tests/unit/*.*js              # logic, protocol, static files
 node --test tests/e2e/app.test.mjs   # the whole app in headless Chrome
 ```
 
-The browser test needs Node 22 and Chrome. It uses its own small relay and blocks all other network access. Two slower tests are run by hand: `tests/e2e/hidden-tab.mjs` (16 minutes, the instructor app in a hidden tab) and `tests/load/load.mjs` (200 participants, [on your own relay](relay/README.md#capacity)). Never run automated tests against public relays.
+The browser test needs Node 22 and Chrome. It uses its own small relay and blocks all other network access. Two slower tests are run by hand: `tests/e2e/hidden-tab.mjs` (16 minutes, the instructor app in a hidden tab) and `tests/load/load.mjs` (200 participants, [on your own relay](relay/README.md#capacity)). **Never run automated tests against public relays.**
 
 | Path | Content |
 |---|---|
